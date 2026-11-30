@@ -112,9 +112,9 @@
     /* Gallery Section (5 Columns) */
     .categories-grid {
       width: 100%;
-      max-width: 1400px;
+      max-width: 1100px;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 1.25rem;
       margin-top: 2rem;
     }
@@ -274,7 +274,7 @@
     /* Responsive Breakpoints */
     @media (max-width: 1024px) {
       .categories-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
@@ -288,11 +288,6 @@
         gap: 0.85rem;
       }
       
-      .category-card:nth-child(5) {
-        grid-column: span 2;
-        aspect-ratio: 16 / 9;
-      }
-
       .modal-options {
         grid-template-columns: 1fr;
       }
@@ -326,44 +321,32 @@
       </div>
     </section>
 
-    <!-- Section Bawah: 5 Foto Kategori -->
+    <!-- Section Bawah: 4 Kategori -->
     <section class="categories-grid">
-      
-      <!-- Audio (Direct Link) -->
-      <a href="audio.html" class="category-card">
-        <img src="https://i.ibb.co.com/d44xWBfP/Audio.webp" alt="Audio Category">
+
+      <a href="3dgraphic/" class="category-card">
+        <img src="https://i.ibb.co.com/hJgHLkXy/Graphic.webp" alt="3D Booth & Event Design">
         <div class="overlay">
-          <span class="category-title">Audio</span>
+          <span class="category-title">3D Booth &amp; Event</span>
         </div>
       </a>
 
-      <!-- Graphic (Trigger Modal Pop-Up) -->
-      <div class="category-card" onclick="openModal('graphic')">
-        <img src="https://i.ibb.co.com/hJgHLkXy/Graphic.webp" alt="Graphic Category">
+      <a href="3dmotion.html" class="category-card">
+        <img src="https://i.ibb.co.com/fYYGbmxv/Motion.webp" alt="3D Motion">
         <div class="overlay">
-          <span class="category-title">Graphic</span>
-        </div>
-      </div>
-
-      <!-- Motion (Trigger Modal Pop-Up) -->
-      <div class="category-card" onclick="openModal('motion')">
-        <img src="https://i.ibb.co.com/fYYGbmxv/Motion.webp" alt="Motion Category">
-        <div class="overlay">
-          <span class="category-title">Motion</span>
-        </div>
-      </div>
-
-      <!-- Photo (Direct Link) -->
-      <a href="photo.html" class="category-card">
-        <img src="https://i.ibb.co.com/4CfNNHC/Photo.webp" alt="Photo Category">
-        <div class="overlay">
-          <span class="category-title">Photo</span>
+          <span class="category-title">3D Motion</span>
         </div>
       </a>
 
-      <!-- Video (Direct Link) -->
+      <a href="2dmotion.html" class="category-card">
+        <img src="https://i.ibb.co.com/d44xWBfP/Audio.webp" alt="2D Motion">
+        <div class="overlay">
+          <span class="category-title">2D Motion</span>
+        </div>
+      </a>
+
       <a href="video.html" class="category-card">
-        <img src="https://i.ibb.co.com/LXzBk2Ps/Video.webp" alt="Video Category">
+        <img src="https://i.ibb.co.com/LXzBk2Ps/Video.webp" alt="Video">
         <div class="overlay">
           <span class="category-title">Video</span>
         </div>
@@ -373,58 +356,6 @@
 
   </main>
 
-  <!-- POP-UP MODAL CONTAINER -->
-  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
-    <div class="modal-box">
-      <button class="close-btn" onclick="closeModal()" aria-label="Close">&times;</button>
-      <h2 class="modal-title" id="modalTitle">Select Category</h2>
-      <div class="modal-options">
-        <a id="btn2D" href="#" class="option-card">2D</a>
-        <a id="btn3D" href="#" class="option-card">3D</a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const modalBackdrop = document.getElementById('modalBackdrop');
-    const modalTitle = document.getElementById('modalTitle');
-    const btn2D = document.getElementById('btn2D');
-    const btn3D = document.getElementById('btn3D');
-
-    // Fungsi Buka Pop-Up Modal
-    function openModal(category) {
-      if (category === 'graphic') {
-        modalTitle.textContent = 'Graphic Category';
-        btn2D.href = '2dgraphic.html';
-        btn3D.href = '3dgraphic.html';
-      } else if (category === 'motion') {
-        modalTitle.textContent = 'Motion Category';
-        btn2D.href = '2dmotion.html';
-        btn3D.href = '3dmotion.html';
-      }
-
-      modalBackdrop.classList.add('active');
-    }
-
-    // Fungsi Tutup Pop-Up Modal
-    function closeModal() {
-      modalBackdrop.classList.remove('active');
-    }
-
-    // Tutup jika klik luar box modal
-    function closeModalOnBackdrop(event) {
-      if (event.target === modalBackdrop) {
-        closeModal();
-      }
-    }
-
-    // Esc key support untuk menutup modal
-    document.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape') {
-        closeModal();
-      }
-    });
-  </script>
 
 </body>
 </html>
