@@ -109,66 +109,70 @@
       transform: translateY(-3px);
     }
 
-    /* Gallery Section (5 Columns) */
-    .categories-grid {
-      width: 100%;
-      max-width: 1100px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-      margin-top: 2rem;
-    }
-
-    .category-card {
+    /* Arc carousel — cards fanned along a curve, following the mouse */
+    .arc-stage {
       position: relative;
-      aspect-ratio: 3 / 4;
-      border-radius: 12px;
+      width: 100%;
+      max-width: 1200px;
+      height: 540px;
+      margin-top: 1rem;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      perspective: 1400px;
+    }
+    .arc-stage::before { /* soft grey arc behind the cards, like a turntable */
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 300px;
+      width: 1300px;
+      height: 1300px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 0%, #e4e1da 0%, #ecE9e3 35%, var(--bg-primary) 70%);
+      box-shadow: inset 0 18px 40px rgba(43, 45, 47, 0.06);
+    }
+    .category-card {
+      --w: 230px;
+      position: absolute;
+      left: 50%;
+      top: 50px;
+      width: var(--w);
+      aspect-ratio: 3 / 4.2;
+      margin-left: calc(var(--w) / -2);
+      border-radius: 14px;
       overflow: hidden;
       text-decoration: none;
-      box-shadow: 0 10px 30px rgba(43, 45, 47, 0.05);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-      cursor: pointer;
+      transform-origin: 50% 50%;
+      box-shadow: 0 18px 40px rgba(43, 45, 47, 0.18);
+      will-change: transform;
+      background: var(--bg-secondary);
+      -webkit-tap-highlight-color: transparent;
     }
-
-    .category-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(43, 45, 47, 0.15);
-    }
-
     .category-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      display: block;
+      pointer-events: none;
     }
-
-    .category-card:hover img {
-      transform: scale(1.06);
-    }
-
-    /* Overlay Shadow & Text Styles */
     .overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        to top, 
-        rgba(43, 45, 47, 0.75) 0%, 
-        rgba(43, 45, 47, 0.2) 50%, 
-        transparent 100%
-      );
+      background: linear-gradient(to top, rgba(43, 45, 47, 0.7) 0%, rgba(43, 45, 47, 0.15) 45%, transparent 100%);
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       align-items: flex-end;
-      padding-bottom: 1.5rem;
-      transition: opacity 0.3s ease;
+      padding: 0 0 1.1rem 1.1rem;
     }
-
     .category-title {
       color: #FFFFFF;
-      font-size: 1.125rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
     /* POP-UP MODAL STYLES */
@@ -272,40 +276,21 @@
     }
 
     /* Responsive Breakpoints */
-    @media (max-width: 1024px) {
-      .categories-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
 
     @media (max-width: 640px) {
       .hero-container {
         padding: 2rem 1rem;
       }
 
-      .categories-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.85rem;
-      }
+      .arc-stage { height: 400px; }
+      .arc-stage::before { top: 235px; width: 900px; height: 900px; }
+      .category-card { --w: 165px; top: 40px; }
       
       .modal-options {
         grid-template-columns: 1fr;
       }
     }
 
-    /* 3D cards: one WebGL canvas behind the page draws into each card */
-    #home3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; display: block; }
-    .hero-container { position: relative; z-index: 1; }
-    .is-3d .category-card {
-      background: transparent;
-      overflow: visible;
-      /* page-colored ring hides the canvas outside the rounded corners */
-      box-shadow: 0 0 0 10px var(--bg-primary);
-    }
-    .is-3d .category-card:hover { box-shadow: 0 0 0 10px var(--bg-primary); }
-    .is-3d .overlay { border-radius: 12px; }
-    .is-3d .category-card img { opacity: 0; }
-    .is-3d .category-card:hover img { transform: none; }
   </style>
 </head>
 <body>
@@ -336,30 +321,30 @@
     </section>
 
     <!-- Section Bawah: 4 Kategori -->
-    <section class="categories-grid">
+    <section class="arc-stage" id="arcStage" aria-label="Kategori portofolio">
 
-      <a href="3dgraphic/" class="category-card" data-scene="booth">
+      <a href="3dgraphic/" class="category-card">
         <img src="https://i.ibb.co.com/hJgHLkXy/Graphic.webp" alt="3D Booth & Event Design">
         <div class="overlay">
           <span class="category-title">3D Booth &amp; Event</span>
         </div>
       </a>
 
-      <a href="3dmotion.html" class="category-card" data-scene="motion3d">
+      <a href="3dmotion.html" class="category-card">
         <img src="https://i.ibb.co.com/fYYGbmxv/Motion.webp" alt="3D Motion">
         <div class="overlay">
           <span class="category-title">3D Motion</span>
         </div>
       </a>
 
-      <a href="2dmotion.html" class="category-card" data-scene="motion2d">
+      <a href="2dmotion.html" class="category-card">
         <img src="https://i.ibb.co.com/d44xWBfP/Audio.webp" alt="2D Motion">
         <div class="overlay">
           <span class="category-title">2D Motion</span>
         </div>
       </a>
 
-      <a href="video.html" class="category-card" data-scene="video">
+      <a href="video.html" class="category-card">
         <img src="https://i.ibb.co.com/LXzBk2Ps/Video.webp" alt="Video">
         <div class="overlay">
           <span class="category-title">Video</span>
@@ -371,13 +356,74 @@
   </main>
 
 
-  <script type="importmap">
-    { "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    } }
+
+  <script>
+  // Arc carousel: cards sit on a circle. Moving the mouse left/right slides them
+  // along the arc; hovering the stage spreads them apart, leaving bunches them up.
+  (function () {
+    const stage = document.getElementById('arcStage');
+    const cards = [...stage.querySelectorAll('.category-card')];
+    const n = cards.length;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const touch = window.matchMedia('(hover: none)').matches;
+
+    const st = { offset: 0, tOffset: 0, spread: touch ? 14 : 7, tSpread: touch ? 14 : 7, hover: -1 };
+    const lift = cards.map(() => 0);
+
+    function radius() { return cards[0].offsetWidth * 4.2; }
+
+    function layout() {
+      const R = radius();
+      cards.forEach((c, i) => {
+        const k = i - (n - 1) / 2 + st.offset;
+        const a = (k * st.spread) * Math.PI / 180;
+        const x = R * Math.sin(a);
+        const y = R * (1 - Math.cos(a)) - lift[i] * 22;
+        const rotY = -k * st.spread * 0.9;
+        const s = 1 + lift[i] * 0.05;
+        c.style.transform = `translate3d(${x}px, ${y}px, ${-Math.abs(k) * 30}px) rotateZ(${k * st.spread}deg) rotateY(${rotY}deg) scale(${s})`;
+        c.style.zIndex = String(100 - Math.round(Math.abs(k) * 10));
+      });
+    }
+
+    function tick() {
+      st.offset += (st.tOffset - st.offset) * 0.08;
+      st.spread += (st.tSpread - st.spread) * 0.08;
+      cards.forEach((_, i) => { lift[i] += ((st.hover === i ? 1 : 0) - lift[i]) * 0.15; });
+      layout();
+      requestAnimationFrame(tick);
+    }
+
+    if (!touch) {
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;   // -1..1
+        st.tOffset = -nx * 1.1;                                   // follow the mouse
+        st.tSpread = 11 + (1 - Math.abs(nx)) * 6;                 // spread out near the centre
+      });
+      stage.addEventListener('pointerleave', () => { st.tOffset = 0; st.tSpread = 7; st.hover = -1; });
+      cards.forEach((c, i) => {
+        c.addEventListener('pointerenter', () => (st.hover = i));
+        c.addEventListener('pointerleave', () => { if (st.hover === i) st.hover = -1; });
+      });
+    } else {
+      // phones: drag sideways to slide the arc; a short tap still opens the card
+      let startX = 0, startOff = 0, moved = false;
+      stage.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startOff = st.tOffset; moved = false; st.tSpread = 18; }, { passive: true });
+      stage.addEventListener('touchmove', (e) => {
+        const dx = e.touches[0].clientX - startX;
+        if (Math.abs(dx) > 6) moved = true;
+        st.tOffset = Math.max(-1.6, Math.min(1.6, startOff + dx / (cards[0].offsetWidth * 0.9)));
+      }, { passive: true });
+      stage.addEventListener('touchend', () => { st.tSpread = 14; });
+      cards.forEach((c) => c.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }));
+    }
+
+    layout();
+    if (!reduce) requestAnimationFrame(tick);
+    window.addEventListener('resize', layout);
+  })();
   </script>
-  <script type="module" src="home3d.js"></script>
 
 </body>
 </html>
