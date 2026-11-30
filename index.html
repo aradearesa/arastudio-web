@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARA Studio — A Creative Journey</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Flaticon UI Icons / Brands (CDN) -->
+  <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.1.0/uicons-brands/css/uicons-brands.css'>
+
+  <style>
+    /* CSS Variables berdasarkan Color Palette */
+    :root {
+      --bg-primary: #F8F6F0;
+      --bg-secondary: #F2EFE9;
+      --text-dark: #2B2D2F;
+      --text-muted: #4A4D50;
+      --accent-sage: #94A896;
+      --accent-light-sage: #CBD5C0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Main Container */
+    .hero-container {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3rem 1.5rem 2rem;
+      text-align: center;
+      transition: filter 0.3s ease;
+    }
+
+    /* Top Section: Logo, Headline, & Social Links */
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    .logo {
+      width: 48px;
+      height: auto;
+      margin-bottom: 1.5rem;
+      object-fit: contain;
+    }
+
+    .main-title {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+      text-transform: lowercase;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Social Icons List */
+    .social-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .social-links a {
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--bg-secondary);
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: var(--bg-primary);
+      background-color: var(--text-dark);
+      transform: translateY(-3px);
+    }
+
+    /* Gallery Section (5 Columns) */
+    .categories-grid {
+      width: 100%;
+      max-width: 1400px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .category-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(43, 45, 47, 0.05);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(43, 45, 47, 0.15);
+    }
+
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .category-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Overlay Shadow & Text Styles */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top, 
+        rgba(43, 45, 47, 0.75) 0%, 
+        rgba(43, 45, 47, 0.2) 50%, 
+        transparent 100%
+      );
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding-bottom: 1.5rem;
+      transition: opacity 0.3s ease;
+    }
+
+    .category-title {
+      color: #FFFFFF;
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    /* POP-UP MODAL STYLES */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(43, 45, 47, 0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 1000;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      background-color: var(--bg-primary);
+      padding: 2.5rem 2rem 2rem;
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      transform: scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid var(--accent-light-sage);
+    }
+
+    .modal-backdrop.active .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 1.5rem;
+      text-transform: capitalize;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background-color: var(--bg-secondary);
+      color: var(--text-dark);
+    }
+
+    .modal-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .option-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background-color: var(--bg-secondary);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 1.5rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--accent-sage);
+      background-color: #FFFFFF;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(43, 45, 47, 0.08);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-container {
+        padding: 2rem 1rem;
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.85rem;
+      }
+      
+      .category-card:nth-child(5) {
+        grid-column: span 2;
+        aspect-ratio: 16 / 9;
+      }
+
+      .modal-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Homepage -->
+  <main class="hero-container" id="mainContent">
+    
+    <!-- Section Tengah: Logo, Headline, & Sosial Media -->
+    <section class="hero-content">
+      <img src="logo.svg" alt="ARA Studio Logo" class="logo">
+      <h1 class="main-title">a creative journey</h1>
+      
+      <!-- Icon Sosial Media External -->
+      <div class="social-links">
+        <a href="https://instagram.com/aradearesa" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fi fi-brands-instagram"></i>
+        </a>
+        <a href="https://wa.me/6282298344330" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="fi fi-brands-whatsapp"></i>
+        </a>
+        <a href="https://tiktok.com/@aradearesa" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <i class="fi fi-brands-tik-tok"></i>
+        </a>
+        <a href="https://linkedin.com/in/aradearesa" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <i class="fi fi-brands-linkedin"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section Bawah: 5 Foto Kategori -->
+    <section class="categories-grid">
+      
+      <!-- Audio (Direct Link) -->
+      <a href="audio.html" class="category-card">
+        <img src="https://i.ibb.co.com/d44xWBfP/Audio.webp" alt="Audio Category">
+        <div class="overlay">
+          <span class="category-title">Audio</span>
+        </div>
+      </a>
+
+      <!-- Graphic (Trigger Modal Pop-Up) -->
+      <div class="category-card" onclick="openModal('graphic')">
+        <img src="https://i.ibb.co.com/hJgHLkXy/Graphic.webp" alt="Graphic Category">
+        <div class="overlay">
+          <span class="category-title">Graphic</span>
+        </div>
+      </div>
+
+      <!-- Motion (Trigger Modal Pop-Up) -->
+      <div class="category-card" onclick="openModal('motion')">
+        <img src="https://i.ibb.co.com/fYYGbmxv/Motion.webp" alt="Motion Category">
+        <div class="overlay">
+          <span class="category-title">Motion</span>
+        </div>
+      </div>
+
+      <!-- Photo (Direct Link) -->
+      <a href="photo.html" class="category-card">
+        <img src="https://i.ibb.co.com/4CfNNHC/Photo.webp" alt="Photo Category">
+        <div class="overlay">
+          <span class="category-title">Photo</span>
+        </div>
+      </a>
+
+      <!-- Video (Direct Link) -->
+      <a href="video.html" class="category-card">
+        <img src="https://i.ibb.co.com/LXzBk2Ps/Video.webp" alt="Video Category">
+        <div class="overlay">
+          <span class="category-title">Video</span>
+        </div>
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- POP-UP MODAL CONTAINER -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal()" aria-label="Close">&times;</button>
+      <h2 class="modal-title" id="modalTitle">Select Category</h2>
+      <div class="modal-options">
+        <a id="btn2D" href="#" class="option-card">2D</a>
+        <a id="btn3D" href="#" class="option-card">3D</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const btn2D = document.getElementById('btn2D');
+    const btn3D = document.getElementById('btn3D');
+
+    // Fungsi Buka Pop-Up Modal
+    function openModal(category) {
+      if (category === 'graphic') {
+        modalTitle.textContent = 'Graphic Category';
+        btn2D.href = '2dgraphic.html';
+        btn3D.href = '3dgraphic.html';
+      } else if (category === 'motion') {
+        modalTitle.textContent = 'Motion Category';
+        btn2D.href = '2dmotion.html';
+        btn3D.href = '3dmotion.html';
+      }
+
+      modalBackdrop.classList.add('active');
+    }
+
+    // Fungsi Tutup Pop-Up Modal
+    function closeModal() {
+      modalBackdrop.classList.remove('active');
+    }
+
+    // Tutup jika klik luar box modal
+    function closeModalOnBackdrop(event) {
+      if (event.target === modalBackdrop) {
+        closeModal();
+      }
+    }
+
+    // Esc key support untuk menutup modal
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>

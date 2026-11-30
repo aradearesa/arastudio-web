@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Graphic & Exhibition Booth Design Portfolio — ARA Studio</title>
+  
+  <!-- SEO & Metadata -->
+  <meta name="description" content="Portofolio 3D Graphic & Exhibition Booth Design oleh ARA Studio. Menampilkan karya desain booth interaktif, 3D assets, dan visual spasial profesional.">
+  <meta name="keywords" content="3D Graphic, Booth Design, ARA Studio, 3D Exhibition, Model Viewer, Visual Spasial, 3D Asset, Web3D, Arsitektur Interactive">
+  <meta name="author" content="ARA Studio">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arastudio.web.id/3dgraphic">
+  <meta property="og:title" content="3D Graphic Portfolio — ARA Studio">
+  <meta property="og:description" content="Portofolio 3D Graphic & Exhibition Booth Design oleh ARA Studio. Pengalaman interaktif 3D Booth & Asset Design.">
+  <meta property="og:image" content="https://i.ibb.co.com/27CMBD3L/FGraphic.webp">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Flaticon UI Icons -->
+  <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+
+  <!-- Google <model-viewer> Library -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: #FAF8F5;
+      --bg-secondary: #F0EDE6;
+      --text-dark: #2B2D2F;
+      --text-muted: #7A7E82;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-dark);
+      font-weight: 300;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .boxed-screen {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background-color: var(--bg-primary);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Kiri Atas: Brand Name */
+    .brand-top-left {
+      position: absolute;
+      top: 2.5rem;
+      left: 3rem;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      z-index: 50;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
+
+    .brand-top-left span.ara { font-weight: 500; }
+    .brand-top-left span.studio { font-weight: 200; color: var(--text-muted); }
+
+    /* Kanan Atas: Navigasi */
+    .nav-top-right {
+      position: absolute;
+      top: 2.5rem;
+      right: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      z-index: 50;
+    }
+
+    .nav-link-top {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      text-transform: lowercase;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-link-top:hover { opacity: 0.6; }
+
+    .search-btn {
+      background: none;
+      border: none;
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-btn:hover { opacity: 0.6; }
+
+    /* Stage Container */
+    .stage-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 3rem;
+    }
+
+    .stage-content {
+      display: flex;
+      align-items: center;
+      gap: 4.5rem;
+      max-width: 1050px;
+      width: 100%;
+      z-index: 10;
+    }
+
+    /* 3D Model Viewer Wrapper */
+    .viewer-3d-wrapper {
+      position: relative;
+      width: 58%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-secondary);
+      box-shadow: 0 20px 45px rgba(43, 45, 47, 0.08);
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: opacity 0.3s ease;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      --poster-color: transparent;
+      outline: none;
+    }
+
+    /* Hint Overlay */
+    .interactive-hint {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      background: rgba(250, 248, 245, 0.85);
+      backdrop-filter: blur(4px);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.725rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      z-index: 5;
+      border-radius: 2px;
+    }
+
+    /* Project Details Typography */
+    .project-details {
+      width: 42%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .project-category-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: rgba(0,0,0,0.04);
+      padding: 0.3rem 0.6rem;
+      border-radius: 2px;
+      width: fit-content;
+    }
+
+    .project-title {
+      font-size: 1.6rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--text-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .project-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: -0.25rem;
+    }
+
+    .project-meta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .meta-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .meta-value {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      font-weight: 300;
+      line-height: 1.4;
+      white-space: pre-line;
+    }
+
+    /* Navigation Controls */
+    .model-nav-controls {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn-nav-control {
+      background: rgba(0,0,0,0.04);
+      border: none;
+      color: var(--text-dark);
+      padding: 0.5rem 0.85rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: inherit;
+      font-weight: 400;
+      border-radius: 2px;
+    }
+
+    .btn-nav-control:hover {
+      background: rgba(0,0,0,0.08);
+    }
+
+    .fade-out {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    /* Bottom Category Nav (Mobile) */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 900px) {
+      body, html {
+        overflow: hidden;
+      }
+
+      .boxed-screen {
+        height: 100dvh;
+        padding-top: 5rem;
+        padding-bottom: 2rem;
+      }
+
+      .brand-top-left {
+        top: 1.5rem;
+        left: 1.5rem;
+      }
+
+      .nav-top-right {
+        top: 1.5rem;
+        right: 1.5rem;
+        gap: 1.25rem;
+      }
+
+      .stage-container {
+        padding: 0;
+        height: auto;
+        margin-top: auto;
+        margin-bottom: auto;
+      }
+
+      .stage-content {
+        flex-direction: column;
+        gap: 1.25rem;
+        align-items: center;
+      }
+
+      .viewer-3d-wrapper {
+        width: 82%;
+        aspect-ratio: 4 / 3;
+      }
+
+      .project-details {
+        width: 82%;
+        padding: 0;
+        gap: 0.85rem;
+      }
+
+      .project-title {
+        font-size: 1.2rem;
+        line-height: 1.35;
+      }
+
+      .mobile-bottom-nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.25rem;
+        width: 100%;
+        padding-bottom: 0.5rem;
+        z-index: 50;
+      }
+
+      .mobile-nav-item {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        font-weight: 300;
+        transition: color 0.2s ease;
+      }
+
+      .mobile-nav-item.active {
+        color: var(--text-dark);
+        font-weight: 500;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="boxed-screen">
+
+    <!-- Kiri Atas: Brand Name -->
+    <a href="index.html" class="brand-top-left">
+      <span class="ara">ara</span><span class="studio">studio</span>
+    </a>
+
+    <!-- Kanan Atas: Navigasi -->
+    <div class="nav-top-right">
+      <a href="about.html" class="nav-link-top">about</a>
+      <a href="contact.html" class="nav-link-top">contact</a>
+      <button class="search-btn" aria-label="Search">
+        <i class="fi fi-rr-search"></i>
+      </button>
+    </div>
+
+    <!-- Stage Content -->
+    <main class="stage-container">
+      <div class="stage-content">
+        
+        <!-- Interactive 3D Model Viewer Container -->
+        <div class="viewer-3d-wrapper" id="viewerWrapper">
+          <div class="interactive-hint">
+            <i class="fi fi-rr-cursor"></i> Drag to rotate / Scroll to zoom
+          </div>
+
+          <model-viewer 
+            id="boothViewer"
+            src="./vaila.glb" 
+            alt="3D Booth Design Interactive" 
+            camera-controls 
+            auto-rotate 
+            rotation-per-second="12deg"
+            shadow-intensity="1.5"
+            shadow-softness="0.8"
+            exposure="1.2"
+            environment-image="neutral"
+            camera-orbit="45deg 75deg auto"
+            field-of-view="30deg"
+            ar
+            ar-modes="webxr scene-viewer quick-look">
+          </model-viewer>
+        </div>
+
+        <!-- Detail Teks Project -->
+        <div class="project-details" id="projectDetails">
+          <span class="project-category-badge" id="projectCategory">3D Graphic & Exhibition Booth</span>
+          <h2 class="project-title" id="projectTitle">Vaila Booth Design</h2>
+          <p class="project-desc" id="projectDesc"></p>
+          <div class="project-meta-group">
+            <div class="meta-item">
+              <span class="meta-label">Client</span>
+              <span class="meta-value" id="projectClient"></span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Working with</span>
+              <span class="meta-value" id="projectWorking"></span>
+            </div>
+            <div class="meta-item" id="picContainer">
+              <span class="meta-label">PIC</span>
+              <span class="meta-value" id="projectPIC"></span>
+            </div>
+          </div>
+
+          <!-- Tombol Navigasi Carousel & Reset -->
+          <div class="model-nav-controls">
+            <button class="btn-nav-control" onclick="prevProject()">
+              <i class="fi fi-rr-angle-left"></i> Prev
+            </button>
+            <button class="btn-nav-control" onclick="nextProject()">
+              Next <i class="fi fi-rr-angle-right"></i>
+            </button>
+            <button class="btn-nav-control" onclick="resetView()">
+              <i class="fi fi-rr-refresh"></i> Reset
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Kategori Menu di Bawah Layar HP -->
+    <nav class="mobile-bottom-nav">
+      <a href="audio.html" class="mobile-nav-item">Audio</a>
+      <a href="3dgraphic.html" class="mobile-nav-item active">Graphic</a>
+      <a href="3dmotion.html" class="mobile-nav-item">Motion</a>
+      <a href="photo.html" class="mobile-nav-item">Photo</a>
+      <a href="video.html" class="mobile-nav-item">Video</a>
+    </nav>
+
+  </div>
+
+  <script>
+    /* DATA SELURUH PORTOFOLIO 3D GRAPHIC */
+    const graphicsData = [
+      {
+        glbFile: "./vaila.glb",
+        title: "Vaila Booth Design",
+        client: "Vaila Wear",
+        workingWith: "Vaila Wear",
+        pic: "Vaila Wear",
+        category: "3D Graphic & Exhibition Booth",
+        description: "Konsep desain booth pameran 3D interaktif yang menonjolkan estetika spasial modern, pencahayaan PBR presisi, dan tata letak produk yang ergonomis."
+      },
+      {
+        glbFile: "./femmy1.glb",
+        title: "Femmy Exhibition Booth",
+        client: "Femmy from Bintang 7",
+        workingWith: "Ulteammate Experience",
+        pic: "Mr Agri",
+        category: "3D Exhibition Booth",
+        description: "Desain booth interaktif pameran Femmy dengan nuansa brand yang kuat, pencahayaan elegan, serta alur pengunjung yang optimal."
+      },
+      {
+        glbFile: "./msglow64.glb",
+        title: "MS Glow 6x4 Exhibition Booth",
+        client: "MS Glow Clinic",
+        workingWith: "lteammate Experience",
+        pic: "Mrs Tyar",
+        category: "3D Commercial & Beauty Booth",
+        description: "Visualisasi 3D booth ukuran 6x4m untuk pameran kecantikan MS Glow dengan tataan lighting modern dan display produk eksklusif."
+      },
+      {
+        glbFile: "./rcbali.glb",
+        title: "RC Bali Exhibition Booth",
+        client: "RC Bali",
+        workingWith: "Faisal Prods",
+        pic: "Mr Faisal",
+        category: "3D Spatial Design",
+        description: "Konsep arsitektur booth pameran RC Bali yang menggabungkan elemen tropis modern dengan fungsionalitas ruang pamer."
+      },
+      {
+        glbFile: "./bec.glb",
+        title: "BEC Exhibition Stand",
+        client: "BEC Project",
+        workingWith: "Rumah Cerah Prod",
+        pic: "Mr Eky",
+        category: "3D Exhibition & Event Space",
+        description: "Desain 3D area pameran interaktif dengan tata cahaya fokus serta integrasi struktur booth yang kokoh dan estetis."
+      }
+    ];
+
+    let currentIndex = 0;
+    let isAnimating = false;
+
+    const viewer = document.getElementById('boothViewer');
+    const viewerWrapper = document.getElementById('viewerWrapper');
+    const projectDetails = document.getElementById('projectDetails');
+    
+    const projectTitle = document.getElementById('projectTitle');
+    const projectClient = document.getElementById('projectClient');
+    const projectWorking = document.getElementById('projectWorking');
+    const projectPIC = document.getElementById('projectPIC');
+    const projectCategory = document.getElementById('projectCategory');
+    const projectDesc = document.getElementById('projectDesc');
+
+    function updateStage() {
+      const current = graphicsData[currentIndex];
+
+      // Ganti File 3D Model
+      viewer.src = current.glbFile;
+      viewer.cameraOrbit = '45deg 75deg auto';
+      
+      // Update Teks Detail
+      projectTitle.textContent = current.title;
+      projectClient.textContent = current.client;
+      projectWorking.textContent = current.workingWith;
+      projectPIC.textContent = current.pic;
+      projectCategory.textContent = current.category;
+      projectDesc.textContent = current.description;
+    }
+
+    function changeProject(newIndex) {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      // Efek Fade Out
+      projectDetails.classList.add('fade-out');
+      viewerWrapper.style.opacity = '0.3';
+
+      setTimeout(() => {
+        currentIndex = newIndex;
+        updateStage();
+
+        // Efek Fade In Kembali
+        projectDetails.classList.remove('fade-out');
+        viewerWrapper.style.opacity = '1';
+        isAnimating = false;
+      }, 250);
+    }
+
+    function nextProject() {
+      changeProject((currentIndex + 1) % graphicsData.length);
+    }
+
+    function prevProject() {
+      changeProject((currentIndex - 1 + graphicsData.length) % graphicsData.length);
+    }
+
+    function resetView() {
+      if (viewer) {
+        viewer.cameraOrbit = '45deg 75deg auto';
+        viewer.jumpToGoal();
+      }
+    }
+
+    /* SCROLL / WHEEL CONTROL */
+    let scrollCoolDown = false;
+    window.addEventListener('wheel', (e) => {
+      // Jika kursor mouse tepat berada di atas canvas model-viewer, biarkan user melakukan zoom/rotate model
+      if (e.target.tagName === 'MODEL-VIEWER') return;
+
+      if (scrollCoolDown) return;
+      scrollCoolDown = true;
+
+      if (e.deltaY > 0) {
+        nextProject();
+      } else {
+        prevProject();
+      }
+
+      setTimeout(() => { scrollCoolDown = false; }, 600);
+    }, { passive: true });
+
+    /* SWIPE SUPPORT MOBILE */
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    window.addEventListener('touchstart', (e) => {
+      if (e.target.tagName === 'MODEL-VIEWER') return;
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      if (e.target.tagName === 'MODEL-VIEWER') return;
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      if (touchEndX < touchStartX - 40) nextProject();
+      if (touchEndX > touchStartX + 40) prevProject();
+    }
+
+    /* KEYBOARD CONTROL ARROWS */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextProject();
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') prevProject();
+    });
+
+    // Inisialisasi Pertama saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStage();
+    });
+  </script>
+</body>
+</html>
