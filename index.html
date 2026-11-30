@@ -292,6 +292,63 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Spinning card stack (enabled by JS; without JS the plain grid stays) */
+    .categories-grid.spin {
+      display: block;
+      position: relative;
+      height: 470px;
+      max-width: none;
+      perspective: 1100px;
+      perspective-origin: 50% 40%;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .categories-grid.spin.dragging { cursor: grabbing; }
+    .spin .spin-world {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+    .spin .category-card {
+      --cw: 230px;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--cw);
+      height: calc(var(--cw) * 4 / 3);
+      aspect-ratio: auto;
+      margin-left: calc(var(--cw) / -2);
+      margin-top: calc(var(--cw) * -2 / 3);
+      overflow: visible;
+      border-radius: 0;
+      box-shadow: none;
+      background: none;
+      transform-style: preserve-3d;
+      transition: none;
+      will-change: transform;
+    }
+    .spin .face {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 14px 34px rgba(43, 45, 47, 0.18);
+      background: var(--bg-secondary);
+    }
+    .spin .face.back { transform: rotateY(180deg); }
+    .spin .face img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    @media (max-width: 640px) {
+      .categories-grid.spin { height: 360px; }
+      .spin .category-card { --cw: 160px; }
+    }
   </style>
 </head>
 <body>
@@ -356,6 +413,76 @@
 
   </main>
 
+
+  <script>
+  // Home: the four category cards spin slowly around a shared spine, packed
+  // close together. Drag (or swipe) sideways to turn them; a tap opens a card.
+  (function () {
+    const grid = document.querySelector('.categories-grid');
+    if (!grid || !('transform' in document.body.style)) return;
+    const cards = [...grid.querySelectorAll('.category-card')];
+    const world = document.createElement('div');
+    world.className = 'spin-world';
+    cards.forEach((c) => {
+      const front = document.createElement('div');
+      front.className = 'face front';
+      while (c.firstChild) front.appendChild(c.firstChild);
+      const back = front.cloneNode(true);
+      back.className = 'face back';
+      c.append(front, back);
+      world.appendChild(c);
+    });
+    grid.appendChild(world);
+    grid.classList.add('spin');
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const n = cards.length;
+    const step = (Math.PI * 2) / n;
+    const yaw = [0.35, -0.3, 0.3, -0.35];
+    let auto = reduce ? 0 : 0.0045;
+    const st = { rot: 0.45, vel: auto, tilt: -0.12 };
+
+    function render() {
+      const w = cards[0].offsetWidth;
+      const R = w * 0.03;                       // tiny radius = cards packed tight
+      world.style.transform = `translateZ(${-w * 0.9}px) rotateX(${st.tilt}rad) rotateY(${st.rot}rad)`;
+      cards.forEach((c, i) => {
+        c.style.transform = `rotateY(${i * step}rad) translate3d(${R + w / 2}px, 0, 0) rotateY(${yaw[i % yaw.length]}rad)`;
+      });
+    }
+    function tick() {
+      st.rot += st.vel;
+      st.vel += (auto - st.vel) * 0.03;
+      render();
+      requestAnimationFrame(tick);
+    }
+
+    grid.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !reduce) auto = 0.0015; });
+    grid.addEventListener('pointerleave', () => { if (!reduce) auto = 0.0045; });
+
+    let down = null, moved = 0;
+    grid.addEventListener('pointerdown', (e) => { down = { x: e.clientX }; moved = 0; grid.classList.add('dragging'); });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) {
+        if (e.pointerType === 'mouse') st.tilt = -0.12 + ((e.clientY / window.innerHeight) - 0.5) * 0.2;
+        return;
+      }
+      const dx = e.clientX - down.x; down.x = e.clientX;
+      moved += Math.abs(dx);
+      st.rot += dx * 0.006; st.vel = dx * 0.006;
+    });
+    const up = () => { down = null; grid.classList.remove('dragging'); };
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    cards.forEach((c) => {
+      c.addEventListener('click', (e) => { if (moved > 8) { e.preventDefault(); moved = 0; } });
+      c.addEventListener('dragstart', (e) => e.preventDefault());
+    });
+
+    render();
+    requestAnimationFrame(tick);
+  })();
+  </script>
 
 </body>
 </html>
