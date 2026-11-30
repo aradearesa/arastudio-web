@@ -292,6 +292,20 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* 3D cards: one WebGL canvas behind the page draws into each card */
+    #home3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; display: block; }
+    .hero-container { position: relative; z-index: 1; }
+    .is-3d .category-card {
+      background: transparent;
+      overflow: visible;
+      /* page-colored ring hides the canvas outside the rounded corners */
+      box-shadow: 0 0 0 10px var(--bg-primary);
+    }
+    .is-3d .category-card:hover { box-shadow: 0 0 0 10px var(--bg-primary); }
+    .is-3d .overlay { border-radius: 12px; }
+    .is-3d .category-card img { opacity: 0; }
+    .is-3d .category-card:hover img { transform: none; }
   </style>
 </head>
 <body>
@@ -324,28 +338,28 @@
     <!-- Section Bawah: 4 Kategori -->
     <section class="categories-grid">
 
-      <a href="3dgraphic/" class="category-card">
+      <a href="3dgraphic/" class="category-card" data-scene="booth">
         <img src="https://i.ibb.co.com/hJgHLkXy/Graphic.webp" alt="3D Booth & Event Design">
         <div class="overlay">
           <span class="category-title">3D Booth &amp; Event</span>
         </div>
       </a>
 
-      <a href="3dmotion.html" class="category-card">
+      <a href="3dmotion.html" class="category-card" data-scene="motion3d">
         <img src="https://i.ibb.co.com/fYYGbmxv/Motion.webp" alt="3D Motion">
         <div class="overlay">
           <span class="category-title">3D Motion</span>
         </div>
       </a>
 
-      <a href="2dmotion.html" class="category-card">
+      <a href="2dmotion.html" class="category-card" data-scene="motion2d">
         <img src="https://i.ibb.co.com/d44xWBfP/Audio.webp" alt="2D Motion">
         <div class="overlay">
           <span class="category-title">2D Motion</span>
         </div>
       </a>
 
-      <a href="video.html" class="category-card">
+      <a href="video.html" class="category-card" data-scene="video">
         <img src="https://i.ibb.co.com/LXzBk2Ps/Video.webp" alt="Video">
         <div class="overlay">
           <span class="category-title">Video</span>
@@ -356,6 +370,14 @@
 
   </main>
 
+
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="home3d.js"></script>
 
 </body>
 </html>
