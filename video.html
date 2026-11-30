@@ -2,751 +2,81 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Video Portfolio — ARA Studio</title>
-  
-  <!-- SEO & Metadata -->
-  <meta name="description" content="Portofolio Video oleh ARA Studio. Menampilkan karya Campaign, Company Profile, Event Documentation, Documentary, Live Music, dan Digital Video.">
-  <meta name="author" content="ARA Studio">
-  <meta name="robots" content="index, follow">
-
-  <!-- Open Graph / Social Feature Image -->
-  <meta property="og:image" content="https://i.ibb.co.com/gM56KyGs/FVideo.webp">
-  <meta property="twitter:image" content="https://i.ibb.co.com/gM56KyGs/FVideo.webp">
-
-  <!-- Favicon -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Video — ARA Studio</title>
+  <meta name="description" content="Portofolio Video ARA Studio BDG.">
   <link rel="icon" type="image/png" href="/favicon.png">
-
-  <!-- Google Font: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Flaticon UI Icons -->
-  <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/2.1.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
-
-  <style>
-    :root {
-      /* Background Off-White */
-      --bg-primary: #FAF8F5;
-      --bg-secondary: #F0EDE6;
-      --text-dark: #2B2D2F;
-      --text-muted: #7A7E82;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body, html {
-      width: 100%;
-      height: 100%;
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-dark);
-      font-weight: 300;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .boxed-screen {
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      background-color: var(--bg-primary);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* Kiri Atas: Brand Name */
-    .brand-top-left {
-      position: absolute;
-      top: 2rem;
-      left: 3rem;
-      font-size: 1.1rem;
-      letter-spacing: 0.02em;
-      z-index: 50;
-      text-decoration: none;
-      color: var(--text-dark);
-    }
-
-    .brand-top-left span.ara { font-weight: 500; }
-    .brand-top-left span.studio { font-weight: 200; color: var(--text-muted); }
-
-    /* Filter Kategori di Atas */
-    .category-filter-bar {
-      position: absolute;
-      top: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 0.5rem;
-      z-index: 50;
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: 60%;
-    }
-
-    .cat-btn {
-      background: transparent;
-      border: 1px solid rgba(43, 45, 47, 0.15);
-      color: var(--text-muted);
-      padding: 0.35rem 0.75rem;
-      font-size: 0.75rem;
-      font-family: inherit;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      white-space: nowrap;
-    }
-
-    .cat-btn:hover {
-      border-color: var(--text-dark);
-      color: var(--text-dark);
-    }
-
-    .cat-btn.active {
-      background: var(--text-dark);
-      color: #FFFFFF;
-      border-color: var(--text-dark);
-    }
-
-    /* Kanan Atas: Navigasi */
-    .nav-top-right {
-      position: absolute;
-      top: 2rem;
-      right: 3rem;
-      display: flex;
-      align-items: center;
-      gap: 1.75rem;
-      z-index: 50;
-    }
-
-    .nav-link-top {
-      color: var(--text-dark);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 300;
-      letter-spacing: 0.05em;
-      text-transform: lowercase;
-      transition: opacity 0.2s ease;
-    }
-
-    .nav-link-top:hover { opacity: 0.6; }
-
-    /* Stage Container */
-    .stage-container {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 0 3rem;
-    }
-
-    .stage-content {
-      display: flex;
-      align-items: center;
-      gap: 4.5rem;
-      max-width: 1050px;
-      width: 100%;
-      z-index: 10;
-    }
-
-    /* Video Carousel Stack (Desktop Vertikal) */
-    .video-stack-wrapper {
-      position: relative;
-      width: 58%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    /* Thumbnail Peek Desktop */
-    .preview-peek {
-      position: absolute;
-      width: 82%;
-      aspect-ratio: 16 / 9;
-      border-radius: 0;
-      overflow: hidden;
-      opacity: 0.35;
-      cursor: pointer;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.04);
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-      z-index: 2;
-    }
-
-    .preview-peek.top { transform: translateY(-88%) scale(0.72); }
-    .preview-peek.bottom { transform: translateY(88%) scale(0.72); }
-
-    .preview-peek img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .preview-peek:hover { opacity: 0.65; }
-
-    /* Thumbnail Utama */
-    .thumbnail-main {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 0;
-      overflow: hidden;
-      cursor: pointer;
-      box-shadow: 0 20px 45px rgba(43, 45, 47, 0.08);
-      background-color: var(--bg-secondary);
-      z-index: 5;
-    }
-
-    .thumbnail-main img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .thumbnail-main:hover img { transform: scale(1.03); }
-
-    /* Play Button Overlay */
-    .play-btn-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(43, 45, 47, 0.15);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transition: background 0.3s ease;
-    }
-
-    .thumbnail-main:hover .play-btn-overlay { background: rgba(43, 45, 47, 0.3); }
-
-    .play-icon-circle {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: rgba(250, 248, 245, 0.9);
-      backdrop-filter: blur(4px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transition: transform 0.3s ease, background 0.3s ease;
-    }
-
-    .play-icon-circle::after {
-      content: '';
-      display: block;
-      width: 0;
-      height: 0;
-      border-style: solid;
-      border-width: 6px 0 6px 10px;
-      border-color: transparent transparent transparent var(--text-dark);
-      margin-left: 2px;
-    }
-
-    .thumbnail-main:hover .play-icon-circle {
-      transform: scale(1.1);
-      background: #FFFFFF;
-    }
-
-    /* Project Details Typography */
-    .project-details {
-      width: 42%;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-
-    .project-category-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-weight: 500;
-      color: var(--text-muted);
-      background: rgba(0,0,0,0.04);
-      padding: 0.3rem 0.6rem;
-      border-radius: 2px;
-      width: fit-content;
-    }
-
-    .project-title {
-      font-size: 1.5rem;
-      font-weight: 500;
-      line-height: 1.35;
-      color: var(--text-dark);
-      letter-spacing: -0.01em;
-    }
-
-    .fade-out {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-
-    /* Bottom Category Nav (Mobile) */
-    .mobile-bottom-nav {
-      display: none;
-    }
-
-    /* Modal Player FIX CSS ASPECT-RATIO 16:9 */
-    .video-modal {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(15, 16, 17, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      z-index: 100;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-      padding: 2rem;
-    }
-
-    .video-modal.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .modal-video-box {
-      width: 100%;
-      max-width: 960px;
-      aspect-ratio: 16 / 9; /* PERBAIKAN UTAMA TINGGI MODAL */
-      height: auto;
-      background: #000000;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-      position: relative;
-    }
-
-    .modal-video-box iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-
-    .modal-close-btn {
-      position: absolute;
-      top: 1.5rem;
-      right: 2rem;
-      background: none;
-      border: none;
-      color: #FFFFFF;
-      font-size: 2.25rem;
-      cursor: pointer;
-      z-index: 101;
-      opacity: 0.7;
-      transition: opacity 0.2s ease;
-      font-weight: 200;
-    }
-
-    .modal-close-btn:hover { opacity: 1; }
-
-    /* Responsive Mobile Layout */
-    @media (max-width: 900px) {
-      body, html {
-        overflow: hidden;
-      }
-
-      .boxed-screen {
-        height: 100dvh;
-        padding-top: 6rem;
-        padding-bottom: 2rem;
-      }
-
-      .brand-top-left {
-        top: 1.25rem;
-        left: 1.5rem;
-      }
-
-      .nav-top-right {
-        top: 1.25rem;
-        right: 1.5rem;
-      }
-
-      .category-filter-bar {
-        top: 3.5rem;
-        left: 0;
-        transform: none;
-        max-width: 100%;
-        width: 100%;
-        overflow-x: auto;
-        padding: 0 1.5rem;
-        justify-content: flex-start;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .category-filter-bar::-webkit-scrollbar {
-        display: none;
-      }
-
-      .stage-container {
-        padding: 0;
-        height: auto;
-        margin-top: auto;
-        margin-bottom: auto;
-      }
-
-      .stage-content {
-        flex-direction: column;
-        gap: 1.25rem;
-        align-items: center;
-      }
-
-      .video-stack-wrapper {
-        width: 100%;
-        height: auto;
-        flex-direction: row;
-        justify-content: center;
-      }
-
-      .preview-peek {
-        display: block;
-        width: 70%;
-      }
-
-      .preview-peek.top {
-        transform: translateX(-82%) scale(0.85);
-      }
-
-      .preview-peek.bottom {
-        transform: translateX(82%) scale(0.85);
-      }
-
-      .thumbnail-main {
-        width: 82%;
-      }
-
-      .project-details {
-        width: 82%;
-        padding: 0;
-        gap: 0.85rem;
-      }
-
-      .project-title {
-        font-size: 1.15rem;
-        line-height: 1.35;
-      }
-
-      .mobile-bottom-nav {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 1.25rem;
-        width: 100%;
-        padding-bottom: 0.5rem;
-        z-index: 50;
-      }
-
-      .mobile-nav-item {
-        color: var(--text-muted);
-        text-decoration: none;
-        font-size: 0.75rem;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        font-weight: 300;
-        transition: color 0.2s ease;
-      }
-
-      .mobile-nav-item.active {
-        color: var(--text-dark);
-        font-weight: 500;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="stylesheet" href="/gallery.css">
 </head>
 <body>
 
-  <div class="boxed-screen">
+  <a class="g-icon g-home" href="/" aria-label="Beranda">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+  </a>
+  <a class="g-icon g-wa" href="https://wa.me/6282298344330?text=Halo%20ARA%20Studio%2C%20saya%20mau%20tanya%20jasa%20Video" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+  </a>
 
-    <!-- Kiri Atas: Brand Name -->
-    <a href="/" class="brand-top-left">
-      <span class="ara">ara</span><span class="studio">studio</span>
-    </a>
+  <div class="g-stage"><div class="g-world"></div></div>
 
-    <!-- Filter Kategori -->
-    <nav class="category-filter-bar">
-      <button class="cat-btn active" onclick="filterCategory('All')">All</button>
-      <button class="cat-btn" onclick="filterCategory('Campaign Video')">Campaign Video</button>
-      <button class="cat-btn" onclick="filterCategory('Company Profile Video')">Company Profile Video</button>
-      <button class="cat-btn" onclick="filterCategory('Event Documentation Video')">Event Documentation Video</button>
-      <button class="cat-btn" onclick="filterCategory('Documentary Video')">Documentary Video</button>
-      <button class="cat-btn" onclick="filterCategory('Live Music')">Live Music</button>
-      <button class="cat-btn" onclick="filterCategory('Digital Video')">Digital Video</button>
-    </nav>
-
-    <!-- Kanan Atas: Navigasi -->
-    <div class="nav-top-right">
-      <a href="/" class="nav-link-top">home</a>
-      <a href="https://wa.me/6282298344330?text=Halo%20ARA%20Studio%2C%20saya%20mau%20tanya%20jasa%203D%2Fvideo" target="_blank" rel="noopener" class="nav-link-top">contact</a>
-    </div>
-
-    <!-- Stage Content -->
-    <main class="stage-container">
-      <div class="stage-content">
-        
-        <!-- Stack Carousel Video -->
-        <div class="video-stack-wrapper">
-          <!-- Thumbnail Prev -->
-          <div class="preview-peek top" onclick="prevVideo()" id="topPeek">
-            <img src="" alt="Previous Video" id="imgTop">
-          </div>
-
-          <!-- Thumbnail Utama -->
-          <div class="thumbnail-main" onclick="playCurrentVideo()" id="mainThumb">
-            <img src="" alt="Active Project" id="imgMain">
-            <div class="play-btn-overlay">
-              <div class="play-icon-circle"></div>
-            </div>
-          </div>
-
-          <!-- Thumbnail Next -->
-          <div class="preview-peek bottom" onclick="nextVideo()" id="bottomPeek">
-            <img src="" alt="Next Video" id="imgBottom">
-          </div>
-        </div>
-
-        <!-- Detail Teks Project -->
-        <div class="project-details" id="projectDetails">
-          <span class="project-category-badge" id="projectCategory">Category</span>
-          <h2 class="project-title" id="projectTitle">Title</h2>
-        </div>
-
-      </div>
-    </main>
-
-    <!-- Kategori Menu di Bawah Layar HP -->
-    <nav class="mobile-bottom-nav">
-      <a href="/3dgraphic/" class="mobile-nav-item">Booth</a>
-      <a href="/3dmotion.html" class="mobile-nav-item">3D Motion</a>
-      <a href="/2dmotion.html" class="mobile-nav-item">2D Motion</a>
-      <a href="/video.html" class="mobile-nav-item active">Video</a>
-    </nav>
-
-  </div>
-
-  <!-- Video Modal -->
-  <div class="video-modal" id="videoModal">
-    <button class="modal-close-btn" onclick="closeVideo()">&times;</button>
-    <div class="modal-video-box" id="iframeBox">
-      <!-- Target Dynamic Iframe -->
-    </div>
+  <div class="g-modal" aria-hidden="true">
+    <button class="g-icon g-close" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="g-frame"></div>
   </div>
 
   <script>
-    /* MASTER DATA PORTOFOLIO VIDEO (MURNI ID SINGLE VIDEO YOUTUBE) */
-    const allProjectsData = [
-      // Campaign Video
-      { category: "Campaign Video", title: "OpGab Samsat Rancaekek - Bapenda Jabar", youtubeId: "wovM0KBnc7g" },
-      { category: "Campaign Video", title: "PPBID Floodway Cisangkuy Paket 2 - PT PP (Persero) Tbk", youtubeId: "4faYiIEquFs" },
-      { category: "Campaign Video", title: "Floodway Cisangkuy Paket II Overview Video - PT PP (Persero) Tbk", youtubeId: "eE-vIryMujk" },
-      { category: "Campaign Video", title: "Samsat Rancaekek for Bapenda Jabar", youtubeId: "eo9wR9wp7m8" },
-      { category: "Campaign Video", title: "a Tribute To Transportation", youtubeId: "bRzyd7-23Bs" },
-      { category: "Campaign Video", title: "Digitalisasi Koperasi", youtubeId: "lrmAEKv7_fA" },
-      { category: "Campaign Video", title: "Menyelamatkan Danau Situ dan Embung - Kementrian PUPR", youtubeId: "Sg67h7TCUmQ" },
-      { category: "Campaign Video", title: "Samsat Rancaekek for Bapenda Jabar", youtubeId: "soyDbanqVO4" },
-      { category: "Campaign Video", title: "Floodway Cisangkuy Paket II Overview Video PT PP Persero Tbk", youtubeId: "qr9XzVXviMI" },
-      { category: "Campaign Video", title: "PPBID Floodway Cisangkuy Paket 2", youtubeId: "jJY5Q72GAiM" },
-      { category: "Campaign Video", title: "Pengembangan Produk & Pasar Ekspor Kopi ke Jerman", youtubeId: "BvExa7PV3_I" },
-
-      // Company Profile Video
-      { category: "Company Profile Video", title: "HAU Eco Lodges Citumang", youtubeId: "G6doWOvKUkE" },
-      { category: "Company Profile Video", title: "PT OMNI SPASIAL STRATEGIS", youtubeId: "Nob8rhDceZw" },
-      { category: "Company Profile Video", title: "Panorama JTB", youtubeId: "xVFilIEJ1HY" },
-      { category: "Company Profile Video", title: "Pusat Pelatihan Sumber Daya Manusia Ekspor dan Jasa Perdagangan (PPEJP)", youtubeId: "wDn_V0E8SDA" },
-      { category: "Company Profile Video", title: "Mars Coffee", youtubeId: "q80K09LfibA" },
-
-      // Event Documentation Video
-      { category: "Event Documentation Video", title: "BCA Remittance Gathering 2015", youtubeId: "2e9q5QETkXk" },
-      { category: "Event Documentation Video", title: "Mandiri VIP Tahap Sosialisasi", youtubeId: "5TGMfZIpNR0" },
-      { category: "Event Documentation Video", title: "Mandiri VIP Tahap Aplikasi", youtubeId: "pLwpav920wk" },
-      { category: "Event Documentation Video", title: "Pasar Purnama Sasikirana Dance Camp 2018 Pulang Kandang", youtubeId: "VurdoKbwcbk" },
-      { category: "Event Documentation Video", title: "Peruri Best Employee 2019", youtubeId: "IvHkYsqOsrk" },
-      { category: "Event Documentation Video", title: "Mandiri Best Employee 2017", youtubeId: "GpgHia2eOeA" },
-      { category: "Event Documentation Video", title: "Herjunot Ali at Double DJ Bandung", youtubeId: "ThIcZ88fEbo" },
-      { category: "Event Documentation Video", title: "Australian Council for The Arts", youtubeId: "bfDJmpko_ZU" },
-
-      // Documentary Video
-      { category: "Documentary Video", title: "Tenun Majalaya", youtubeId: "0qjkaSqS4Bc" },
-      { category: "Documentary Video", title: "Silat Godot Karawang", youtubeId: "YIuCQKVpCuk" },
-
-      // Live Music
-      { category: "Live Music", title: "Biru Band - The Police Medley", youtubeId: "dHIgWgsrtT0" },
-      { category: "Live Music", title: "Biru Band - Rolling Stone Medley", youtubeId: "GHR5bWlNUA4" },
-      { category: "Live Music", title: "Garamerica - Heart In Cup", youtubeId: "GWAuBakAQh4" },
-      { category: "Live Music", title: "Garamerica - Kita - Garamerica the Showcase", youtubeId: "zqhU_1ZnHJo" },
-      { category: "Live Music", title: "Garamerica - PVJ", youtubeId: "6UpLQM03J_M" },
-      { category: "Live Music", title: "Garamerica - Shadow", youtubeId: "lv09fYNwRhc" },
-      { category: "Live Music", title: "Garamerica - Sleep", youtubeId: "KMZjOroIst4" },
-      { category: "Live Music", title: "Jon Kastella - di Beranda", youtubeId: "6Zr8WWWQHbo" },
-      { category: "Live Music", title: "Jon Kastella - Maka", youtubeId: "c5zAjO9lTBM" },
-      { category: "Live Music", title: "Lantang Nirwana - I’m Sorry it Took Me Two Years", youtubeId: "dEIE_wTEgfs" },
-      { category: "Live Music", title: "Tuan Sendiri - Bisu Tuli", youtubeId: "UbqV9H_Ep5s" },
-      { category: "Live Music", title: "Tuan Sendiri - Entahlah", youtubeId: "lfDmx8WtTH4" },
-      { category: "Live Music", title: "Tuan Sendiri - Evelyn", youtubeId: "fuJMBChWOQE" },
-      { category: "Live Music", title: "Tuan Sendiri - Penantian", youtubeId: "4Q5T_xi5ZZM" },
-      { category: "Live Music", title: "Tuan Sendiri ft. Anissa Prawira - Abu Rindu (Tribute to Panji Sakti)", youtubeId: "qaAky1ux_zg" },
-      { category: "Live Music", title: "Tuan Sendiri ft. Anissa Prawira - Bahasa Langit (Tribute to Panji Sakti)", youtubeId: "rcdlahMoJco" },
-      { category: "Live Music", title: "Tuan Sendiri ft. Anissa Prawira - Evelyn, Please (Tribute to Panji Sakti)", youtubeId: "1lziigVaKYA" },
-      { category: "Live Music", title: "Tuan Sendiri ft. Anissa Prawira - Kepada Noor (Tribute to Panji Sakti)", youtubeId: "ADM_amWoipI" },
-
-      // Digital Video
-      { category: "Digital Video", title: "Virtual Debit BRI", youtubeId: "4N7v9ftj_Pk" },
-      { category: "Digital Video", title: "Cicil Emas Pegadaian", youtubeId: "Iokheh7ZIq8" }
+    window.GALLERY_VIDEOS = [
+      { id: "wovM0KBnc7g", title: "OpGab Samsat Rancaekek - Bapenda Jabar" },
+      { id: "4faYiIEquFs", title: "PPBID Floodway Cisangkuy Paket 2 - PT PP (Persero) Tbk" },
+      { id: "eE-vIryMujk", title: "Floodway Cisangkuy Paket II Overview Video - PT PP (Persero) Tbk" },
+      { id: "eo9wR9wp7m8", title: "Samsat Rancaekek for Bapenda Jabar" },
+      { id: "bRzyd7-23Bs", title: "a Tribute To Transportation" },
+      { id: "lrmAEKv7_fA", title: "Digitalisasi Koperasi" },
+      { id: "Sg67h7TCUmQ", title: "Menyelamatkan Danau Situ dan Embung - Kementrian PUPR" },
+      { id: "soyDbanqVO4", title: "Samsat Rancaekek for Bapenda Jabar" },
+      { id: "qr9XzVXviMI", title: "Floodway Cisangkuy Paket II Overview Video PT PP Persero Tbk" },
+      { id: "jJY5Q72GAiM", title: "PPBID Floodway Cisangkuy Paket 2" },
+      { id: "BvExa7PV3_I", title: "Pengembangan Produk & Pasar Ekspor Kopi ke Jerman" },
+      { id: "G6doWOvKUkE", title: "HAU Eco Lodges Citumang" },
+      { id: "Nob8rhDceZw", title: "PT OMNI SPASIAL STRATEGIS" },
+      { id: "xVFilIEJ1HY", title: "Panorama JTB" },
+      { id: "wDn_V0E8SDA", title: "Pusat Pelatihan Sumber Daya Manusia Ekspor dan Jasa Perdagangan (PPEJP)" },
+      { id: "q80K09LfibA", title: "Mars Coffee" },
+      { id: "2e9q5QETkXk", title: "BCA Remittance Gathering 2015" },
+      { id: "5TGMfZIpNR0", title: "Mandiri VIP Tahap Sosialisasi" },
+      { id: "pLwpav920wk", title: "Mandiri VIP Tahap Aplikasi" },
+      { id: "VurdoKbwcbk", title: "Pasar Purnama Sasikirana Dance Camp 2018 Pulang Kandang" },
+      { id: "IvHkYsqOsrk", title: "Peruri Best Employee 2019" },
+      { id: "GpgHia2eOeA", title: "Mandiri Best Employee 2017" },
+      { id: "ThIcZ88fEbo", title: "Herjunot Ali at Double DJ Bandung" },
+      { id: "bfDJmpko_ZU", title: "Australian Council for The Arts" },
+      { id: "0qjkaSqS4Bc", title: "Tenun Majalaya" },
+      { id: "YIuCQKVpCuk", title: "Silat Godot Karawang" },
+      { id: "dHIgWgsrtT0", title: "Biru Band - The Police Medley" },
+      { id: "GHR5bWlNUA4", title: "Biru Band - Rolling Stone Medley" },
+      { id: "GWAuBakAQh4", title: "Garamerica - Heart In Cup" },
+      { id: "zqhU_1ZnHJo", title: "Garamerica - Kita - Garamerica the Showcase" },
+      { id: "6UpLQM03J_M", title: "Garamerica - PVJ" },
+      { id: "lv09fYNwRhc", title: "Garamerica - Shadow" },
+      { id: "KMZjOroIst4", title: "Garamerica - Sleep" },
+      { id: "6Zr8WWWQHbo", title: "Jon Kastella - di Beranda" },
+      { id: "c5zAjO9lTBM", title: "Jon Kastella - Maka" },
+      { id: "dEIE_wTEgfs", title: "Lantang Nirwana - I\u2019m Sorry it Took Me Two Years" },
+      { id: "UbqV9H_Ep5s", title: "Tuan Sendiri - Bisu Tuli" },
+      { id: "lfDmx8WtTH4", title: "Tuan Sendiri - Entahlah" },
+      { id: "fuJMBChWOQE", title: "Tuan Sendiri - Evelyn" },
+      { id: "4Q5T_xi5ZZM", title: "Tuan Sendiri - Penantian" },
+      { id: "qaAky1ux_zg", title: "Tuan Sendiri ft. Anissa Prawira - Abu Rindu (Tribute to Panji Sakti)" },
+      { id: "rcdlahMoJco", title: "Tuan Sendiri ft. Anissa Prawira - Bahasa Langit (Tribute to Panji Sakti)" },
+      { id: "1lziigVaKYA", title: "Tuan Sendiri ft. Anissa Prawira - Evelyn, Please (Tribute to Panji Sakti)" },
+      { id: "ADM_amWoipI", title: "Tuan Sendiri ft. Anissa Prawira - Kepada Noor (Tribute to Panji Sakti)" },
+      { id: "4N7v9ftj_Pk", title: "Virtual Debit BRI" },
+      { id: "Iokheh7ZIq8", title: "Cicil Emas Pegadaian" }
     ];
-
-    let currentFilteredProjects = [...allProjectsData];
-    let currentIndex = 0;
-    let isAnimating = false;
-
-    // Elements
-    const imgTop = document.getElementById('imgTop');
-    const imgMain = document.getElementById('imgMain');
-    const imgBottom = document.getElementById('imgBottom');
-    
-    const projectTitle = document.getElementById('projectTitle');
-    const projectCategory = document.getElementById('projectCategory');
-    const projectDetails = document.getElementById('projectDetails');
-    const modal = document.getElementById('videoModal');
-    const iframeBox = document.getElementById('iframeBox');
-
-    function updateStage() {
-      if (currentFilteredProjects.length === 0) return;
-
-      const total = currentFilteredProjects.length;
-      const prevIndex = (currentIndex - 1 + total) % total;
-      const nextIndex = (currentIndex + 1) % total;
-
-      const currentItem = currentFilteredProjects[currentIndex];
-
-      imgTop.src = `https://img.youtube.com/vi/${currentFilteredProjects[prevIndex].youtubeId}/hqdefault.jpg`;
-      imgMain.src = `https://img.youtube.com/vi/${currentItem.youtubeId}/hqdefault.jpg`;
-      imgBottom.src = `https://img.youtube.com/vi/${currentFilteredProjects[nextIndex].youtubeId}/hqdefault.jpg`;
-
-      projectTitle.textContent = currentItem.title;
-      projectCategory.textContent = currentItem.category;
-    }
-
-    function changeVideo(newIndex) {
-      if (isAnimating || currentFilteredProjects.length === 0) return;
-      isAnimating = true;
-
-      projectDetails.classList.add('fade-out');
-
-      setTimeout(() => {
-        currentIndex = newIndex;
-        updateStage();
-        projectDetails.classList.remove('fade-out');
-        isAnimating = false;
-      }, 200);
-    }
-
-    function nextVideo() {
-      changeVideo((currentIndex + 1) % currentFilteredProjects.length);
-    }
-
-    function prevVideo() {
-      changeVideo((currentIndex - 1 + currentFilteredProjects.length) % currentFilteredProjects.length);
-    }
-
-    /* AKSI FILTER KATEGORI */
-    function filterCategory(selectedCat) {
-      const buttons = document.querySelectorAll('.cat-btn');
-      buttons.forEach(btn => {
-        if (btn.textContent === selectedCat || (selectedCat === 'All' && btn.textContent === 'All')) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
-      });
-
-      if (selectedCat === 'All') {
-        currentFilteredProjects = [...allProjectsData];
-      } else {
-        currentFilteredProjects = allProjectsData.filter(item => item.category === selectedCat);
-      }
-
-      currentIndex = 0;
-      updateStage();
-    }
-
-    /* SCROLL & SWIPE LISTENER */
-    window.addEventListener('wheel', (e) => {
-      if (modal.classList.contains('active')) return;
-      if (e.deltaY > 0) {
-        nextVideo();
-      } else {
-        prevVideo();
-      }
-    }, { passive: true });
-
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    window.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    window.addEventListener('touchend', (e) => {
-      if (modal.classList.contains('active')) return;
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    }, { passive: true });
-
-    function handleSwipe() {
-      if (touchEndX < touchStartX - 40) nextVideo();
-      if (touchEndX > touchStartX + 40) prevVideo();
-    }
-
-    /* PEMUTARAN IFRAME NATIVE STANDAR DENGAN RASIO 16:9 FIX */
-    function playCurrentVideo() {
-      const activeVideoId = currentFilteredProjects[currentIndex].youtubeId;
-      
-      iframeBox.innerHTML = `
-        <iframe 
-          src="https://www.youtube.com/embed/${activeVideoId}?autoplay=1&rel=0" 
-          title="YouTube video player" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen>
-        </iframe>`;
-
-      modal.classList.add('active');
-    }
-
-    function closeVideo() {
-      iframeBox.innerHTML = '';
-      modal.classList.remove('active');
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) closeVideo();
-      if (!modal.classList.contains('active')) {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextVideo();
-        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') prevVideo();
-      }
-    });
-
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeVideo();
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      updateStage();
-    });
   </script>
+  <script src="/gallery.js"></script>
 </body>
 </html>
