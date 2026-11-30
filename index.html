@@ -114,7 +114,7 @@
       width: 100%;
       max-width: 1100px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 1.25rem;
       margin-top: 2rem;
     }
@@ -388,6 +388,13 @@
         </div>
       </a>
 
+      <a href="3dproduct/" class="category-card">
+        <img src="img/product-mascot.jpg" alt="3D Product & Mascot">
+        <div class="overlay">
+          <span class="category-title">3D Product &amp; Mascot</span>
+        </div>
+      </a>
+
       <a href="3dmotion.html" class="category-card">
         <img src="https://i.ibb.co.com/fYYGbmxv/Motion.webp" alt="3D Motion">
         <div class="overlay">
@@ -438,7 +445,7 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const n = cards.length;
     const step = (Math.PI * 2) / n;
-    const yaw = [0.35, -0.3, 0.3, -0.35];
+    const yaw = [0.35, -0.3, 0.3, -0.35, 0.25];
     let auto = reduce ? 0 : 0.0045;
     const st = { rot: 0.45, vel: auto, tilt: -0.12 };
 
