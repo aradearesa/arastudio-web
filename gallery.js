@@ -24,7 +24,7 @@
     el.setAttribute('aria-label', v.title || 'Play video');
     el.dataset.id = v.id;
     const img = document.createElement('img');
-    img.loading = i < 12 ? 'eager' : 'lazy';
+    img.loading = 'eager';
     img.decoding = 'async';
     img.alt = '';
     img.src = `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`;
