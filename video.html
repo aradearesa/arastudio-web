@@ -1,32 +1,57 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Video — ARA Studio</title>
-  <meta name="description" content="Portofolio Video ARA Studio BDG.">
+  <meta name="description" content="Video portfolio by ARA Studio — campaigns, company profiles, event recaps, documentaries and live sessions.">
   <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="preconnect" href="https://i.ytimg.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/gallery.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="stylesheet" href="/corridor.css">
 </head>
 <body>
 
-  <a class="g-icon g-home" href="/" aria-label="Beranda">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-  </a>
-  <a class="g-icon g-wa" href="https://wa.me/6282298344330?text=Halo%20ARA%20Studio%2C%20saya%20mau%20tanya%20jasa%20Video" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
-  </a>
+  <header class="site-header">
+    <a class="brand" href="/"><b>ara</b><span>studio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/3dgraphic/">Booth</a>
+      <a href="/3dproduct/">Product</a>
+      <a href="/3dmotion.html">3D Motion</a>
+      <a href="/2dmotion.html">2D Motion</a>
+      <a href="/video.html" class="active" aria-current="page">Video</a>
+      <a class="cta" href="https://wa.me/6282298344330?text=Halo%20ARA%20Studio%2C%20saya%20mau%20tanya%20jasa%20video" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <button class="menu-btn" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
 
-  <div class="g-stage"><div class="g-world"></div></div>
+  <main>
+    <section class="hero">
+      <h1>Real stories,<br><em>cut with rhythm.</em></h1>
+    </section>
 
-  <div class="g-modal" aria-hidden="true">
-    <button class="g-icon g-close" aria-label="Tutup">
+    <section class="corridor" aria-label="Video reel">
+      <div class="corridor-world"></div>
+    </section>
+
+    <div class="cats" aria-label="Categories"></div>
+    <section class="below">
+      <p>Campaigns, company profiles, event recaps, documentaries and live music sessions — from the first frame to the final grade, every cut is paced to hold attention and leave a feeling that stays.</p>
+      <span class="hint">Drag to explore · Tap a frame to play</span>
+      <a class="start" href="https://wa.me/6282298344330?text=Halo%20ARA%20Studio%2C%20saya%20mau%20tanya%20jasa%20video" target="_blank" rel="noopener">Start a project <i>→</i></a>
+    </section>
+  </main>
+
+  <div class="player" aria-hidden="true">
+    <button class="player-close" aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <div class="g-frame"></div>
+    <div class="player-frame"></div>
   </div>
 
   <script>
@@ -87,6 +112,6 @@
       "Digital Video": "Digital"
     };
   </script>
-  <script src="/gallery.js"></script>
+  <script src="/corridor.js"></script>
 </body>
 </html>
