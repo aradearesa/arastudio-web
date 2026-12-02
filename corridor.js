@@ -10,7 +10,7 @@
   const frame = player.querySelector('.player-frame');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const SHAPES = [16 / 9, 4 / 5, 1, 16 / 9, 3 / 4, 4 / 3];   // mixed widths, like the reference
+  const SHAPES = [16 / 9];   // every panel is a true 16:9 frame; only perspective bends the edges
   let panels = [], belt = 1, R = 800, H = 220, gap = 0.02;
   const st = { off: 0, vel: 0 };
   const auto = reduce ? 0 : 0.00045;
