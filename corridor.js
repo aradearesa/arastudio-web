@@ -15,10 +15,14 @@
   const st = { off: 0, vel: 0 };
   const auto = reduce ? 0 : 0.00045;
 
+  // Day stamp on thumbnail URLs: when a thumbnail is changed on YouTube, the
+  // site picks up the new one within a day instead of showing a cached copy.
+  const day = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   function thumb(img, id) {
-    img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-    img.onload = () => { if (img.naturalWidth <= 120) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
-    img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+    const fallback = `https://i.ytimg.com/vi/${id}/hqdefault.jpg?d=${day}`;
+    img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg?d=${day}`;
+    img.onload = () => { if (img.naturalWidth <= 120 && img.src !== fallback) img.src = fallback; };
+    img.onerror = () => { img.onerror = null; img.src = fallback; };
   }
 
   function measure() {
